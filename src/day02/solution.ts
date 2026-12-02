@@ -19,20 +19,24 @@ const COLOR_INDEX_MAP: Record<Color, number> = {
   v: 5,
 };
 
+const getDistanceMoved = (oldIndex: number, newIndex: number): number => {
+  if (oldIndex === newIndex) return 6;
+  return (newIndex - oldIndex + 6) % 6;
+};
+
 const part1 = (file: string): number => {
   const program = processInput(file);
 
   let index: number = 0;
-  let distanceMoved = 0;
+  let totalDistanceMoved = 0;
 
   for (const instruction of program) {
     const newIndex = COLOR_INDEX_MAP[instruction];
-    const newIndexForMeasurement = newIndex <= index ? newIndex + 6 : newIndex;
-    distanceMoved += newIndexForMeasurement - index;
+    totalDistanceMoved += getDistanceMoved(index, newIndex);
     index = newIndex;
   }
 
-  return distanceMoved;
+  return totalDistanceMoved;
 };
 
 // const part2 = (file: string): number => {
